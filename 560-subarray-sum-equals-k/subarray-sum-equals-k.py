@@ -6,7 +6,6 @@ class Solution:
         for num in nums:
             current_sum+=num
             required=current_sum-k
-            if required in dict_sums:
-                count+=dict_sums[required]
+            count+=dict_sums.get(required,0)
             dict_sums[current_sum]=dict_sums.get(current_sum,0)+1
         return count
