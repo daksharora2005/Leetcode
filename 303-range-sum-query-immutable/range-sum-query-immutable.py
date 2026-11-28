@@ -1,12 +1,20 @@
+from typing import List
+
+
 class NumArray:
 
-    def __init__(self, nums: list[int]):
-        self.sums = [0]
-        for num in nums:
-            self.sums.append(self.sums[-1] + num)
+  def __init__(self, nums: List[int]):
+    # Transform nums in-place into a prefix sum array
+    for i in range(1, len(nums)):
+      nums[i] += nums[i - 1]
+    self.prefix = nums
 
-    def sumRange(self, left: int, right: int) -> int:
-        return self.sums[right + 1] - self.sums[left]
+  def sumRange(self, left: int, right: int) -> int:
+    if left == 0:
+      return self.prefix[right]
+    return self.prefix[right] - self.prefix[left - 1]
+
+
         
 
 
