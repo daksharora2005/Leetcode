@@ -1,11 +1,11 @@
 class Solution:
     def subarraySum(self, nums: List[int], k: int) -> int:
-        dict_sums={0:1}
-        current_sum=0
-        count=0
+        d={0:1}
+        sums=0
+        c=0
         for num in nums:
-            current_sum+=num
-            required=current_sum-k
-            count+=dict_sums.get(required,0)
-            dict_sums[current_sum]=dict_sums.get(current_sum,0)+1
-        return count
+            sums+=num
+            req=sums-k
+            c+=d.get(req,0)
+            d[sums]=d.get(sums,0)+1
+        return c
