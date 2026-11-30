@@ -7,8 +7,8 @@ class Solution:
             cur+=1 if num==1 else -1
             if cur==0:
                 max_sub=i+1
-            if cur not in d:
-                d[cur]=i
-            else:
+            if cur in d:
                 max_sub=max(max_sub,i-d[cur])
+            else:
+                d[cur]=i
         return max_sub
