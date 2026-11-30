@@ -1,17 +1,14 @@
 class Solution:
     def findMaxLength(self, nums: List[int]) -> int:
-        bal={0:-1}
-        b=0
-        m=0
-        for i,ch in enumerate(nums):
-            if ch==0:
-                b-=1
+        d={0:-1}
+        cur=0
+        max_sub=0
+        for i,num in enumerate(nums):
+            cur+=1 if num==1 else -1
+            if cur==0:
+                max_sub=i+1
+            if cur not in d:
+                d[cur]=i
             else:
-                b+=1
-            if b in bal:
-                l=i-bal[b]
-                if l>m:
-                    m=l
-            else:
-                bal[b]=i
-        return m
+                max_sub=max(max_sub,i-d[cur])
+        return max_sub
