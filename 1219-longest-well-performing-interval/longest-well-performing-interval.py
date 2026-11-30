@@ -4,10 +4,7 @@ class Solution:
         max_sub=0
         d={0:-1}
         for i,num in enumerate(hours):
-            if num>8:
-                cur+=1
-            else:
-                cur-=1
+            cur+=1 if num>8 else -1
             if cur>0:
                 max_sub=max(max_sub,i+1)
             elif cur-1 in d:
