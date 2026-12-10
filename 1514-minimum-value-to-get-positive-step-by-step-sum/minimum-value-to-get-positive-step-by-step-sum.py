@@ -5,10 +5,4 @@ class Solution:
         for i in nums:
             c+=i
             mv=min(c,mv)
-        if mv<1:
-            return (mv*-1)+1
-        else:
-            return 1
-
-
-        
+        return 1-mv
