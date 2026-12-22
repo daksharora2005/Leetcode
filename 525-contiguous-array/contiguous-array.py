@@ -1,19 +1,16 @@
 class Solution:
     def findMaxLength(self, nums: List[int]) -> int:
         d={0:-1}
-        c=0
+        s=0
         m=0
-        for i,n in enumerate(nums):
-            if n==1:
-                c+=1
+        for i,num in enumerate(nums):
+            if num == 1:
+                s+=1
             else:
-                c-=1
-            if c==0:
-                m=i+1
-            if c in d:
-                l=i-d[c]
-                if m<l:
-                    m=l
+                s-=1
+            if s in d:
+                m=max(m,i-d[s])
             else:
-                d[c]=i
+                d[s]=i
         return m
+            
