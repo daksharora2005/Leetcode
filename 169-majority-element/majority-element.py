@@ -1,14 +1,16 @@
 class Solution:
     def majorityElement(self, nums: list[int]) -> int:
-        c=len(nums)//2
-        d={}
-        for i in nums:
-            if i not in d:
-                d[i]=1
+        c = 1
+        element = nums[0]
+        for i in nums[1:]:
+            if element == i:
+                c+=1
             else:
-                d[i]+=1
-            if d[i]>c:
-                return i
+                c-=1
+            if c==0:
+                element = i
+                c =1
+        return element
 
 
         
