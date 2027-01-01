@@ -1,9 +1,12 @@
 class Solution:
     def maxSubArray(self, nums: list[int]) -> int:
-        cur=nums[0]
-        m=nums[0]
-        for i in nums[1:]:
-            cur=max(i,cur+i)
-            m=max(m,cur)
-        return m
-        
+        max_sum = nums[0]
+        cur_sum = 0
+
+        for i in nums:
+            if cur_sum<0:
+                cur_sum=0
+            cur_sum+=i
+            if max_sum<cur_sum:
+                max_sum=cur_sum
+        return max_sum
